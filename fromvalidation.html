@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registration Form</title>
+
+  <style>
+    /* ---- Page + form layout ---- */
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --accent:#007bff;
+      --accent-600:#0069d9;
+      --muted:#6b7280;
+      --error:#dc2626;
+      --radius:10px;
+      --pad:18px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: Inter, system-ui, Arial, sans-serif;
+      background: linear-gradient(180deg,var(--bg),#eef3fb 60%);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 16px;
+    }
+
+    form {
+      width:100%;
+      max-width:440px;
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow:0 8px 24px rgba(15,23,42,0.08);
+      box-sizing:border-box;
+    }
+
+    h2 { margin:0 0 8px 0; font-size:20px; }
+    p.lead { margin:0 0 18px 0; color:var(--muted); font-size:14px; }
+
+    /* ---- Inputs ---- */
+    .row {
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    label{
+      display:block;
+      font-weight:600;
+      font-size:13px;
+      margin-bottom:6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    textarea,
+    select {
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6e9ef;
+      background: #fff;
+      font-size:14px;
+      box-sizing:border-box;
+      transition:box-shadow .12s, border-color .12s;
+    }
+
+    input:focus, textarea:focus {
+      outline:none;
+      box-shadow:0 0 0 4px rgba(0,123,255,0.08);
+      border-color:var(--accent);
+    }
+
+    textarea { min-height:84px; resize:vertical; }
+
+    .two { width:50%; }
+
+    /* radios / checkboxes area */
+    .choices {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+
+    .choices label{
+      display:inline-flex;
+      gap:6px;
+      align-items:center;
+      font-weight:500;
+      font-size:14px;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      accent-color: var(--accent);
+      width:16px;
+      height:16px;
+    }
+
+    /* error text */
+    .error {
+      color:var(--error);
+      font-size:13px;
+      margin-top:6px;
+      display:block;
+      min-height:18px;
+    }
+
+    /* button */
+    .btn {
+      display:inline-block;
+      width:100%;
+      padding:12px 14px;
+      margin-top:18px;
+      background:var(--accent);
+      color:white;
+      font-weight:700;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:15px;
+      transition:transform .08s, background .12s;
+    }
+
+    .btn:hover { background:var(--accent-600); transform:translateY(-1px); }
+
+    .success {
+      background: #ecfdf5;
+      color:#065f46;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid rgba(16,185,129,0.15);
+      margin-top:12px;
+      font-size:14px;
+    }
+
+    /* smaller screens */
+    @media (max-width:520px){
+      .row { flex-direction:column; }
+      .two { width:100%; }
+      form { padding:18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <form id="myform" novalidate>
+      <h2>Create an account</h2>
+      <p class="lead">Fill the fields below and submit. Errors will show inline.</p>
+
+      <div class="row" style="margin-bottom:6px">
+        <div class="two">
+          <label for="name">First name</label>
+          <input type="text" id="name" name="name" placeholder="John">
+          <span class="error" id="nameError"></span>
+        </div>
+
+        <div class="two">
+          <label for="lname">Last name</label>
+          <input type="text" id="lname" name="lname" placeholder="Doe" required>
+          <span class="error" id="lnameError"></span>
+        </div>
+      </div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com">
+      <span class="error" id="emailError"></span>
+
+     
+        <label for="phone">Phone Number</label>
+    <input type="text" id="phone" name="phone" placeholder="9876543210">
+    <span class="error" id="phoneError"></span>
+
+      <div class="row" style="margin-top:8px">
+
+         
+        <div class="two">
+          <label for="passw">Password</label>
+          <input type="password" id="passw" name="password" placeholder="At least 8 characters">
+          <span class="error" id="passerror"></span>
+        </div>
+
+        <div class="two">
+          <label for="conpass">Confirm Password</label>
+          <input type="password" id="conpass" name="confirmPassword" placeholder="Repeat password">
+          <span class="error" id="conpasserr"></span>
+        </div>
+      </div>
+
+      <label for="age">Age</label>
+      <input type="number" id="age" name="age" min="1" max="120" placeholder="18">
+      <span class="error" id="ageError"></span>
+
+      <label>Gender</label>
+      <div class="choices" role="radiogroup" aria-labelledby="genderLabel">
+        <label><input type="radio" name="gender" value="Male"> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+      </div>
+      <span class="error" id="genderError"></span>
+
+      <label for="address" style="margin-top:10px">Address</label>
+      <textarea id="address" name="address" placeholder="Street, city, state..."></textarea>
+      <span class="error" id="addressError"></span>
+
+      <label style="margin-top:10px">What you like the most</label>
+      <div class="choices" style="margin-bottom:2px">
+        <label><input type="checkbox" name="wylike" value="Coding"> Coding</label>
+        <label><input type="checkbox" name="wylike" value="Sleeping"> Sleeping</label>
+        <label><input type="checkbox" name="wylike" value="Gaming"> Gaming</label>
+        <label><input type="checkbox" name="wylike" value="Cooking"> Cooking</label>
+        <label><input type="checkbox" name="wylike" value="Dancing"> Dancing</label>
+        <label><input type="checkbox" name="wylike" value="Other"> Other</label>
+      </div>
+      <span class="error" id="wylikeError"></span>
+
+      <button type="submit" class="btn">Submit</button>
+
+      <div id="resultMessage" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <script>
+        document.getElementById("myform").addEventListener("submit", function(sample){
+            sample.preventDefault();    //stop form submission
+            let isValid=true;  
+
+            document.querySelectorAll(".error").forEach(err=>err.innerHTML="");
+
+            //name validation
+
+            const name = document.getElementById("name").value.trim();
+
+            
+            if (name===""||name.length <3){
+                document.getElementById("nameError").textContent="This column must be filled and atleast 3 character";
+                isValid=false;
+            } 
+
+              const name1 = document.getElementById("lname").value.trim();
+
+            
+            if (name1===""||name1.length <2){
+                document.getElementById("lnameError").textContent="This column must be filled and atleast 1 character";
+                isValid=false;
+            } 
+
+            // email validation 
+
+            const email = document.getElementById("email").value.trim();
+            const emailpattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailpattern.test(email)){
+                document.getElementById("emailError").innerHTML=" enter a valid email address..";
+                isValid=false;
+            }
+
+            // phone validation
+            const phone =document.getElementById("phone").value.trim();
+            const phonepattern=/^[0-9]{10}$/;
+            if(!phonepattern.test(phone)){
+                document.getElementById("phoneError").innerHTML="phone number must be 10 digits..";
+                isValid=false;
+            }
+
+            // age validation 
+            const age =document.getElementById("age").value;
+            
+            if(age<18||age>60){
+                document.getElementById("ageError").innerHTML="age  must be  between 18-60";
+                isValid=false;
+            }
+
+            // genter validation 
+            const gender = document.querySelector("input[name=gender]:checked");
+            if(!gender){
+                document.getElementById("genderError").innerHTML="please select your gender..";
+                isValid=false;
+            }
+
+            //address validtion
+
+            const address= document.getElementById("address").value.trim();
+            if(address.length<10){
+                document.getElementById("addressError").innerHTML="address must condain at least 10 letter";
+                isValid=false;
+            }
+
+
+            // interests validation
+            const interests = document.querySelectorAll("input[name='wylike']:checked");
+            if(interests.length===0){
+                document.getElementById("wylikeError").innerHTML="select at least one interest";
+                isValid=false;
+            }
+
+            // pass validation
+
+            const password = document.getElementById("passw").value;
+            if(password.length<6){
+                document.getElementById("passerror").innerHTML="password must be at least 6 digits ..";
+                isValid=false;
+            }
+
+            const confirmPassword= document.getElementById("confirmPassword").value;
+            if(password!==confirmPassword){
+                document.getElementById("confirmPasswordError").innerHTML="passwod must be same ..";
+                isValid=false;
+            }
+
+            if (isValid){
+                alert("form submitted successfully");
+            }
+
+        });
+    </script>
+
+</body>
+</html>
